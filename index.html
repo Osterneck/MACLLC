@@ -253,10 +253,31 @@
     display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;
     margin-top:10px;
   }
-  .area-grid div{
+  .area-grid button{
     background:var(--white); border:1px solid var(--border); border-radius:6px;
-    padding:14px 16px; font-weight:bold; text-align:center; color:var(--navy-dark); font-size:14.5px;
+    padding:14px 16px; text-align:center; color:var(--navy-dark); font-size:14.5px;
+    width:100%; cursor:pointer; font-family:inherit;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
   }
+  .area-grid button:hover{background:var(--navy); color:var(--white); border-color:var(--navy);}
+
+  /* Area map modal */
+  .map-modal{
+    display:none; position:fixed; inset:0; background:rgba(10,15,30,0.72);
+    z-index:200; align-items:center; justify-content:center; padding:20px;
+  }
+  .map-modal.open{display:flex;}
+  .map-modal-box{
+    background:var(--white); border-radius:8px; max-width:460px; width:100%;
+    padding:24px; position:relative; text-align:center;
+  }
+  .map-modal-box img{width:100%; max-width:360px; height:auto; margin:10px auto;}
+  .map-modal-close{
+    position:absolute; top:10px; right:14px; background:none; border:none;
+    font-size:26px; line-height:1; cursor:pointer; color:var(--navy-dark); font-family:inherit;
+  }
+  .map-modal-title{color:var(--navy-dark); font-size:18px; margin-bottom:4px;}
+  .map-modal-sub{color:var(--gray); font-size:13px;}
 
   /* Gallery */
   .gallery-filters{
@@ -449,17 +470,27 @@
   <div class="wrap">
     <h2>Service Area</h2>
     <div class="area-grid">
-      <div>CT</div>
-      <div>NY</div>
-      <div>NJ</div>
-      <div>PA</div>
-      <div>DE</div>
-      <div>MD</div>
-      <div>D.C.</div>
-      <div>FL</div>
+      <button type="button" onclick="showAreaMap('ct')">CT</button>
+      <button type="button" onclick="showAreaMap('ny')">NY</button>
+      <button type="button" onclick="showAreaMap('nj')">NJ</button>
+      <button type="button" onclick="showAreaMap('pa')">PA</button>
+      <button type="button" onclick="showAreaMap('de')">DE</button>
+      <button type="button" onclick="showAreaMap('md')">MD</button>
+      <button type="button" onclick="showAreaMap('dc')">D.C.</button>
+      <button type="button" onclick="showAreaMap('fl')">FL</button>
     </div>
+    <p class="section-sub" style="margin-top:10px; font-size:12.5px;">Tap a state to see exactly where we serve.</p>
   </div>
 </section>
+
+<div class="map-modal" id="mapModal" onclick="if(event.target===this) closeAreaMap();">
+  <div class="map-modal-box">
+    <button type="button" class="map-modal-close" onclick="closeAreaMap()" aria-label="Close">&times;</button>
+    <div class="map-modal-title" id="mapModalTitle"></div>
+    <img id="mapModalImg" src="" alt="">
+    <div class="map-modal-sub" id="mapModalSub"></div>
+  </div>
+</div>
 
 <section id="faq">
   <div class="wrap">
@@ -638,6 +669,33 @@ document.getElementById('quoteForm').addEventListener('submit', function(e){
     `Name: ${name}\nEmail: ${email}\nProject Location: ${location}\nProject Type: ${service}\n\nDetails:\n${details}`
   );
   window.location.href = `mailto:info@macllc.co?subject=${subject}&body=${body}`;
+});
+
+/* Service area maps */
+const areaMaps = {
+  ct: { title:'Connecticut', sub:'Greenwich & Darien', img:'assets/maps/ct.svg' },
+  ny: { title:'New York', sub:'NYC, Westchester County & the Hudson Valley', img:'assets/maps/ny.svg' },
+  nj: { title:'New Jersey', sub:'Statewide', img:'assets/maps/nj.svg' },
+  pa: { title:'Pennsylvania', sub:'Philadelphia region — 100-mile radius of Wyndmoor, PA', img:'assets/maps/pa.svg' },
+  de: { title:'Delaware', sub:'Upper Delaware (New Castle County)', img:'assets/maps/de.svg' },
+  md: { title:'Maryland', sub:'DC-Metro area (Montgomery & Prince George’s counties)', img:'assets/maps/md.svg' },
+  dc: { title:'Washington, D.C.', sub:'District-wide', img:'assets/maps/dc.svg' },
+  fl: { title:'Florida', sub:'Southern Florida', img:'assets/maps/fl.svg' },
+};
+function showAreaMap(key){
+  const a = areaMaps[key];
+  if(!a) return;
+  document.getElementById('mapModalTitle').textContent = a.title;
+  document.getElementById('mapModalSub').textContent = a.sub;
+  document.getElementById('mapModalImg').src = a.img;
+  document.getElementById('mapModalImg').alt = a.title + ' service area map';
+  document.getElementById('mapModal').classList.add('open');
+}
+function closeAreaMap(){
+  document.getElementById('mapModal').classList.remove('open');
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeAreaMap();
 });
 </script>
 
