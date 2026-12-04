@@ -123,6 +123,10 @@
     color:var(--navy-dark);
     font-weight:400;
   }
+  /* Anton has only one weight — forcing "bold" on it makes browsers fake-embolden
+     the glyphs, which is what causes the blurry/smeared look. Override every
+     bold/900 weight back to normal so Anton renders crisp everywhere. */
+  *{font-weight:400 !important;}
   a{color:inherit;}
   .wrap{max-width:1140px; margin:0 auto; padding:0 20px;}
   .btn{
