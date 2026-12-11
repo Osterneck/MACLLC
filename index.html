@@ -317,9 +317,9 @@
   }
   .gallery-card .photo{
     background:var(--offwhite); display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
+    overflow:hidden; aspect-ratio:4/3;
   }
-  .gallery-card .photo img{width:100%; height:auto; display:block;}
+  .gallery-card .photo img{width:100%; height:100%; object-fit:contain; display:block;}
   .gallery-card .photo.placeholder{
     color:var(--gray); font-size:13px; font-weight:bold; text-align:center; padding:20px;
     text-transform:uppercase; letter-spacing:0.5px;
