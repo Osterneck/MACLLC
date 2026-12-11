@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -407,9 +408,10 @@
 </div>
 
 <section class="hero" id="top">
-  <video autoplay muted loop playsinline>
+  <video id="heroVideo" autoplay muted playsinline>
     <source src="assets/welcome-video.mp4" type="video/mp4">
   </video>
+  <button id="heroSoundBtn" type="button" aria-label="Turn on sound" style="position:absolute;top:16px;right:16px;z-index:5;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.03em;cursor:pointer;">🔊 Tap for sound</button>
   <div class="wrap">
     <h1>Concrete &amp; Masonry, Since 2005</h1>
     <div class="cta-row">
@@ -773,6 +775,36 @@ function closeAreaMap(){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeAreaMap();
 });
+
+(function(){
+  var vid = document.getElementById('heroVideo');
+  var soundBtn = document.getElementById('heroSoundBtn');
+  if (!vid || !soundBtn) return;
+
+  // Plays once on load, then stops on the last frame (no loop).
+  vid.addEventListener('ended', function(){
+    vid.pause();
+  });
+
+  // Browsers block autoplay-with-sound, so it starts muted. This button
+  // lets a visitor turn sound on with one tap/click; if unmuting fails
+  // (e.g. video already ended, or the browser still blocks it), it just
+  // restarts the video muted->unmuted from the top so there's something to hear.
+  soundBtn.addEventListener('click', function(){
+    vid.muted = false;
+    if (vid.ended || vid.paused){
+      vid.currentTime = 0;
+    }
+    var playPromise = vid.play();
+    if (playPromise && playPromise.catch){
+      playPromise.catch(function(){
+        vid.muted = true;
+        vid.play();
+      });
+    }
+    soundBtn.style.display = 'none';
+  });
+})();
 </script>
 
 </body>
