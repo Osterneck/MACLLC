@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -238,6 +237,10 @@
   .service-card{
     background:var(--white); border:1px solid var(--border); border-radius:6px;
     padding:30px 22px; border-top:4px solid var(--navy); text-align:center;
+    cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .service-card:hover, .service-card:focus{
+    transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,.08); outline:none;
   }
   .service-card h3{font-size:18px; color:var(--navy-dark);}
 
@@ -434,15 +437,15 @@
   <div class="wrap">
     <h2>Services</h2>
     <div class="services-grid">
-      <div class="service-card"><h3>Concrete Driveways</h3></div>
-      <div class="service-card"><h3>Sidewalks &amp; Walkways</h3></div>
-      <div class="service-card"><h3>Steps &amp; Stoops</h3></div>
-      <div class="service-card"><h3>Foundations &amp; Footings</h3></div>
-      <div class="service-card"><h3>Pavers &amp; Patios</h3></div>
-      <div class="service-card"><h3>Slabs &amp; Pads</h3></div>
-      <div class="service-card"><h3>Retaining Walls</h3></div>
-      <div class="service-card"><h3>Masonry &amp; Stonework</h3></div>
-      <div class="service-card"><h3>Trip Hazard &amp; Code Violation Corrections</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Driveways')" onkeypress="if(event.key==='Enter')goToGallery('Driveways')"><h3>Concrete Driveways</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Sidewalks &amp; Walkways')" onkeypress="if(event.key==='Enter')goToGallery('Sidewalks &amp; Walkways')"><h3>Sidewalks &amp; Walkways</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Steps &amp; Stoops')" onkeypress="if(event.key==='Enter')goToGallery('Steps &amp; Stoops')"><h3>Steps &amp; Stoops</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Foundations &amp; Footings')" onkeypress="if(event.key==='Enter')goToGallery('Foundations &amp; Footings')"><h3>Foundations &amp; Footings</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Pavers &amp; Patios')" onkeypress="if(event.key==='Enter')goToGallery('Pavers &amp; Patios')"><h3>Pavers &amp; Patios</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Slabs &amp; Pads')" onkeypress="if(event.key==='Enter')goToGallery('Slabs &amp; Pads')"><h3>Slabs &amp; Pads</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Retaining Walls')" onkeypress="if(event.key==='Enter')goToGallery('Retaining Walls')"><h3>Retaining Walls</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="goToGallery('Masonry &amp; Stonework')" onkeypress="if(event.key==='Enter')goToGallery('Masonry &amp; Stonework')"><h3>Masonry &amp; Stonework</h3></div>
+      <div class="service-card" tabindex="0" role="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" onkeypress="if(event.key==='Enter')document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><h3>Trip Hazard &amp; Code Violation Corrections</h3></div>
     </div>
   </div>
 </section>
@@ -665,13 +668,13 @@ const galleryProjects = [
 const categories = [
   "All",
   "Driveways",
-  "Walkways",
-  "Steps",
-  "Foundations",
-  "Patios",
-  "Slabs",
-  "Walls",
-  "Stonework",
+  "Sidewalks & Walkways",
+  "Steps & Stoops",
+  "Foundations & Footings",
+  "Pavers & Patios",
+  "Slabs & Pads",
+  "Retaining Walls",
+  "Masonry & Stonework",
   "Infrastructure"
 ];
 
@@ -733,6 +736,12 @@ function render(){
 }
 render();
 
+function goToGallery(cat){
+  activeCategory = cat;
+  render();
+  document.getElementById('gallery').scrollIntoView({behavior:'smooth'});
+}
+
 /* Quote form -> mailto (no backend/server needed) */
 document.getElementById('quoteForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -751,12 +760,12 @@ document.getElementById('quoteForm').addEventListener('submit', function(e){
 
 /* Service area maps */
 const areaMaps = {
-  ct: { title:'Connecticut', sub:'Fairfield County', img:'assets/maps/ct.svg' },
-  ny: { title:'New York', sub:'NYC, Westchester County & Hudson Valley', img:'assets/maps/ny.svg' },
+  ct: { title:'Connecticut', sub:'Greenwich & Darien', img:'assets/maps/ct.svg' },
+  ny: { title:'New York', sub:'NYC, Westchester County & the Hudson Valley', img:'assets/maps/ny.svg' },
   nj: { title:'New Jersey', sub:'Statewide', img:'assets/maps/nj.svg' },
   pa: { title:'Pennsylvania', sub:'Philadelphia region — 100-mile service radius', img:'assets/maps/pa.svg' },
   de: { title:'Delaware', sub:'Upper Delaware (New Castle County)', img:'assets/maps/de.svg' },
-  md: { title:'Maryland', sub:'DC-Metro (Montgomery & Prince George’s counties)', img:'assets/maps/md.svg' },
+  md: { title:'Maryland', sub:'DC-Metro area (Montgomery & Prince George’s counties)', img:'assets/maps/md.svg' },
   dc: { title:'Washington, D.C.', sub:'District-wide', img:'assets/maps/dc.svg' },
   fl: { title:'Florida', sub:'Southern Florida', img:'assets/maps/fl.svg' },
 };
