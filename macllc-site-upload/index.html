@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -407,13 +408,9 @@
 </div>
 
 <section class="hero" id="top">
-  <!-- WELCOME VIDEO — add your intro video as assets/welcome-intro.mp4 and
-       uncomment the <video> block below. Until then the navy gradient shows. -->
-  <!--
   <video autoplay muted loop playsinline>
-    <source src="assets/welcome-intro.mp4" type="video/mp4">
+    <source src="assets/welcome-video.mp4" type="video/mp4">
   </video>
-  -->
   <div class="wrap">
     <h1>Concrete &amp; Masonry, Since 2005</h1>
     <div class="cta-row">
@@ -611,35 +608,33 @@
 =================================================================== */
 const galleryProjects = [
   { src: "assets/gallery/driveway-01.jpg", category: "Driveways" },
-  { src: "assets/gallery/driveway-02.jpg", category: "Driveways" },
-  { src: "assets/gallery/driveway-03.jpg", category: "Driveways" },
-  { src: "assets/gallery/driveway-04.jpg", category: "Driveways" },
   { src: "assets/gallery/driveway-05.jpg", category: "Driveways" },
   { src: "assets/gallery/driveway-06.jpg", category: "Driveways" },
+  { src: "assets/gallery/driveway-apron.jpg", category: "Driveways" },
+  { src: "assets/gallery/diamond-driveway.jpg", category: "Driveways" },
+  { src: "assets/gallery/garage-ramp.jpg", category: "Driveways" },
   { src: "assets/gallery/walkway-01.jpg", category: "Sidewalks & Walkways" },
   { src: "assets/gallery/walkway-02.jpg", category: "Sidewalks & Walkways" },
   { src: "assets/gallery/walkway-03.jpg", category: "Sidewalks & Walkways" },
   { src: "assets/gallery/walkway-04.jpg", category: "Sidewalks & Walkways" },
-  { src: "assets/gallery/walkway-05.jpg", category: "Sidewalks & Walkways" },
   { src: "assets/gallery/walkway-06.jpg", category: "Sidewalks & Walkways" },
-  { src: "assets/gallery/steps-01.jpg", category: "Steps & Stoops" },
+  { src: "assets/gallery/private-residence-walkway-and-landing.jpg", category: "Sidewalks & Walkways" },
   { src: "assets/gallery/steps-02.jpg", category: "Steps & Stoops" },
   { src: "assets/gallery/steps-03.jpg", category: "Steps & Stoops" },
   { src: "assets/gallery/steps-04.jpg", category: "Steps & Stoops" },
   { src: "assets/gallery/steps-05.jpg", category: "Steps & Stoops" },
   { src: "assets/gallery/steps-06.jpg", category: "Steps & Stoops" },
-  { src: "assets/gallery/foundation-01.jpg", category: "Foundations & Footings" },
-  { src: "assets/gallery/foundation-02.jpg", category: "Foundations & Footings" },
-  { src: "assets/gallery/foundation-03.jpg", category: "Foundations & Footings" },
-  { src: "assets/gallery/foundation-04.jpg", category: "Foundations & Footings" },
-  { src: "assets/gallery/foundation-05.jpg", category: "Foundations & Footings" },
-  { src: "assets/gallery/foundation-06.jpg", category: "Foundations & Footings" },
-  { src: "assets/gallery/paver-01.jpg", category: "Pavers & Patios" },
+  { src: "assets/gallery/bullnose-multi-stone-2tone-steps.jpg", category: "Steps & Stoops" },
+  { src: "assets/gallery/garage_block_foundation.jpg", category: "Foundations & Footings" },
+  { src: "assets/gallery/pole_barn_foundation.jpg", category: "Foundations & Footings" },
+  { src: "assets/gallery/crawlspace-block-foundation.jpg", category: "Foundations & Footings" },
+  { src: "assets/gallery/de-new-garage-foundation.jpg", category: "Foundations & Footings" },
   { src: "assets/gallery/paver-02.jpg", category: "Pavers & Patios" },
   { src: "assets/gallery/paver-03.jpg", category: "Pavers & Patios" },
   { src: "assets/gallery/paver-04.jpg", category: "Pavers & Patios" },
-  { src: "assets/gallery/paver-05.jpg", category: "Pavers & Patios" },
-  { src: "assets/gallery/paver-06.jpg", category: "Pavers & Patios" },
+  { src: "assets/gallery/residential-patio-bluestone.jpg", category: "Pavers & Patios" },
+  { src: "assets/gallery/patio-foundation-stone-trim.jpg", category: "Pavers & Patios" },
+  { src: "assets/gallery/flagstone-patio-in-concrete-slab.jpg", category: "Pavers & Patios" },
   { src: "assets/gallery/slab-01.jpg", category: "Slabs & Pads" },
   { src: "assets/gallery/slab-02.jpg", category: "Slabs & Pads" },
   { src: "assets/gallery/slab-03.jpg", category: "Slabs & Pads" },
@@ -658,6 +653,12 @@ const galleryProjects = [
   { src: "assets/gallery/masonry-04.jpg", category: "Masonry & Stonework" },
   { src: "assets/gallery/masonry-05.jpg", category: "Masonry & Stonework" },
   { src: "assets/gallery/masonry-06.jpg", category: "Masonry & Stonework" },
+  { src: "assets/gallery/infrastructure-12in-block.jpg", category: "Infrastructure" },
+  { src: "assets/gallery/poured-wall-window-well-block.jpg", category: "Infrastructure" },
+  { src: "assets/gallery/infrastructure-egress-window-well-saw-cut.jpg", category: "Infrastructure" },
+  { src: "assets/gallery/footing-rebar-20cuyd.jpg", category: "Infrastructure" },
+  { src: "assets/gallery/commercial-sidewalk-nyc-4000sqft.jpg", category: "Infrastructure" },
+  { src: "assets/gallery/sidewalk-entry-burger-king-ny.jpg", category: "Infrastructure" },
 ];
 
 const categories = [
@@ -669,7 +670,8 @@ const categories = [
   "Pavers & Patios",
   "Slabs & Pads",
   "Retaining Walls",
-  "Masonry & Stonework"
+  "Masonry & Stonework",
+  "Infrastructure"
 ];
 
 const filtersEl = document.getElementById('galleryFilters');
